@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f7fa">
+  <meta name="theme-color" content="#07152d">
   <title>Sistema de Retirada | Demonstração</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,15 +11,28 @@
   <style>
     * { box-sizing: border-box; }
     body {
+      position: relative; isolation: isolate; overflow-x: hidden;
       margin: 0; min-height: 100vh; padding: 32px 16px;
-      background: #f3f5f8; color: #172033;
-      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 16% 18%, rgba(67,126,194,.34) 0%, transparent 38%),
+        radial-gradient(ellipse at 85% 28%, rgba(45,91,157,.38) 0%, transparent 42%),
+        radial-gradient(ellipse at 48% 92%, rgba(30,70,126,.42) 0%, transparent 45%),
+        linear-gradient(135deg, #061126 0%, #0b2142 48%, #07152d 100%);
+      color: #172033; font-family: Inter, Arial, sans-serif;
+    }
+    body::before {
+      content: ""; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 25% 35%, rgba(151,190,232,.12), transparent 27%),
+        radial-gradient(ellipse at 72% 58%, rgba(113,158,211,.13), transparent 31%),
+        radial-gradient(ellipse at 48% 8%, rgba(255,255,255,.07), transparent 24%);
+      filter: blur(42px);
     }
     .page { width: 100%; max-width: 520px; margin: 0 auto; }
     .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-    .brand { font-size: 14px; font-weight: 800; letter-spacing: .02em; color: #202b3c; }
+    .brand { font-size: 14px; font-weight: 800; letter-spacing: .02em; color: #f2f6fc; text-shadow: 0 1px 16px rgba(154,195,240,.35); }
     .demo-tag { padding: 7px 11px; border-radius: 6px; background: #fff2d6; color: #8a5700; font-size: 10px; font-weight: 800; letter-spacing: .09em; }
-    .card { background: #fff; border: 1px solid #e5e9f0; border-radius: 14px; padding: 30px; box-shadow: 0 12px 34px rgba(20,35,60,.06); }
+    .card { background: rgba(255,255,255,.97); border: 1px solid rgba(255,255,255,.72); border-radius: 14px; padding: 30px; box-shadow: 0 22px 65px rgba(0,0,0,.28), 0 0 35px rgba(116,166,224,.13); }
     h1 { margin: 0 0 9px; font-size: 27px; line-height: 1.2; letter-spacing: -.7px; }
     .subtitle { margin: 0 0 25px; color: #697586; font-size: 14px; line-height: 1.6; }
     .balance { padding: 18px 20px; border-radius: 10px; background: #f5f8fc; border: 1px solid #e8edf4; margin-bottom: 24px; }
@@ -35,7 +48,7 @@
     button { width: 100%; min-height: 49px; border: 0; border-radius: 7px; background: #183b68; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
     button:hover { background: #102e54; }
     .notice { display: none; margin-top: 15px; padding: 12px; border-radius: 7px; background: #edf7ef; color: #24613a; font-size: 13px; line-height: 1.5; }
-    .footer { text-align: center; margin: 18px 0 0; color: #8993a2; font-size: 11px; line-height: 1.5; }
+    .footer { text-align: center; margin: 18px 0 0; color: #c0cee0; font-size: 11px; line-height: 1.5; }
     @media (max-width: 480px) { body { padding: 20px 12px; } .card { padding: 23px 18px; } h1 { font-size: 24px; } }
   </style>
 </head>
@@ -48,12 +61,10 @@
     <section class="card">
       <h1>Retirada de Fundos</h1>
       <p class="subtitle">Processe sua retirada de forma rápida e segura</p>
-
       <div class="balance">
         <span class="balance-label">Saldo Disponível</span>
         <div class="balance-value">115.000 Kz</div>
       </div>
-
       <form id="demo-form" autocomplete="off">
         <div class="field">
           <label for="email">E-mail</label>
@@ -71,12 +82,10 @@
           <label for="express">Número Express (Opcional)</label>
           <input id="express" name="express" type="text" inputmode="numeric" placeholder="Número fictício (opcional)">
         </div>
-
         <div class="note">
           <strong>Nota importante — página de demonstração</strong>
           Utilize exclusivamente dados fictícios em todos os campos. Não introduza o seu e-mail, nome, IBAN ou número de telefone verdadeiros. Esta página é apenas uma simulação: não processa retiradas nem envia ou armazena os dados introduzidos.
         </div>
-
         <button type="submit">Sacar Agora</button>
         <div class="notice" id="demo-notice" role="status">Simulação concluída. Nenhum pedido de retirada foi realizado e nenhum dado foi enviado.</div>
       </form>
