@@ -5,12 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fc">
   <title>Sistema de Retirada | Demonstração</title>
-  <link rel="preload" href="https://scripts.converteai.net/488e58f1-4783-4d56-b356-8404d24780ca/players/6ae0b8a83b1e2d41ab41b4fb/v4/player.js" as="script">
-  <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
-  <link rel="preload" href="https://cdn.converteai.net/488e58f1-4783-4d56-b356-8404d24780ca/6ae0b82eced384a606e7dd7f/main.m3u8" as="fetch">
-  <link rel="dns-prefetch" href="https://cdn.converteai.net">
-  <link rel="dns-prefetch" href="https://scripts.converteai.net">
-  <link rel="dns-prefetch" href="https://images.converteai.net">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,25 +167,50 @@
       <section id="video-step" aria-live="polite">
         <h2>ASSISTA O VÍDEO ATÉ O FINAL</h2>
         <p class="step-copy">Para concluir a sua retirada, é obrigatório assistir o vídeo abaixo até o final.</p>
-        <div class="video-placeholder" aria-label="Vídeo de demonstração">
-          <vturb-smartplayer id="vid-6ae0b8a83b1e2d41ab41b4fb" style="display:block;margin:0 auto;width:100%;">
-            <div style="position:relative;width:100%;padding:56.25% 0 0;background-color:#000;"></div>
-          </vturb-smartplayer>
-        </div>
+        <div class="video-placeholder" id="video-container" aria-label="Vídeo de demonstração"></div>
         <button type="button" class="follow-button" id="follow-button">Seguir</button>
         <p class="success-text" id="success-text" role="status">Finalizado com sucesso</p>
       </section>
     </section>
     <p class="footer">Demonstração visual • Não representa um serviço financeiro real.</p>
   </main>
-  <script src="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" id="vturb-smartplayer-js" fetchpriority="high"></script>
-  <script type="text/javascript" src="https://scripts.converteai.net/488e58f1-4783-4d56-b356-8404d24780ca/players/6ae0b8a83b1e2d41ab41b4fb/v4/player.js" async></script>
   <script>
+    function loadScript(src, id) {
+      return new Promise(function (resolve, reject) {
+        if (id && document.getElementById(id)) return resolve();
+        var script = document.createElement('script');
+        script.src = src;
+        if (id) script.id = id;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    var videoInitialized = false;
     document.getElementById('demo-form').addEventListener('submit', function (event) {
       event.preventDefault();
       event.currentTarget.style.display = 'none';
       document.getElementById('video-step').style.display = 'block';
       document.querySelector('.page').classList.add('video-mode');
+
+      if (videoInitialized) return;
+      videoInitialized = true;
+
+      var player = document.createElement('vturb-smartplayer');
+      player.id = 'vid-6ae0b8a83b1e2d41ab41b4fb';
+      player.style.cssText = 'display:block;margin:0 auto;width:100%;';
+      player.innerHTML = '<div style="position:relative;width:100%;padding:56.25% 0 0;background-color:#000;"></div>';
+      document.getElementById('video-container').appendChild(player);
+
+      loadScript('https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js', 'vturb-smartplayer-js')
+        .then(function () {
+          return loadScript('https://scripts.converteai.net/488e58f1-4783-4d56-b356-8404d24780ca/players/6ae0b8a83b1e2d41ab41b4fb/v4/player.js', 'vturb-player-js');
+        })
+        .catch(function () {
+          videoInitialized = false;
+          document.getElementById('video-container').textContent = 'Não foi possível carregar o vídeo. Tente novamente.';
+        });
     });
 
     document.getElementById('follow-button').addEventListener('click', function () {
