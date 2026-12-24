@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07152d">
+  <meta name="theme-color" content="#f7f9fc">
   <title>Sistema de Retirada | Demonstração</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,41 +14,49 @@
       position: relative; isolation: isolate; overflow-x: hidden;
       margin: 0; min-height: 100vh; padding: 32px 16px;
       background:
-        radial-gradient(ellipse at 16% 18%, rgba(67,126,194,.34) 0%, transparent 38%),
-        radial-gradient(ellipse at 85% 28%, rgba(45,91,157,.38) 0%, transparent 42%),
-        radial-gradient(ellipse at 48% 92%, rgba(30,70,126,.42) 0%, transparent 45%),
-        linear-gradient(135deg, #061126 0%, #0b2142 48%, #07152d 100%);
+        radial-gradient(ellipse at 16% 18%, rgba(197,215,237,.42) 0%, transparent 38%),
+        radial-gradient(ellipse at 85% 28%, rgba(218,229,242,.58) 0%, transparent 42%),
+        radial-gradient(ellipse at 48% 92%, rgba(190,211,237,.38) 0%, transparent 45%),
+        linear-gradient(135deg, #ffffff 0%, #f4f7fb 48%, #ffffff 100%);
       color: #172033; font-family: Inter, Arial, sans-serif;
     }
     body::before {
       content: ""; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
       background:
-        radial-gradient(ellipse at 25% 35%, rgba(151,190,232,.12), transparent 27%),
-        radial-gradient(ellipse at 72% 58%, rgba(113,158,211,.13), transparent 31%),
-        radial-gradient(ellipse at 48% 8%, rgba(255,255,255,.07), transparent 24%);
+        radial-gradient(ellipse at 25% 35%, rgba(255,255,255,.58), transparent 27%),
+        radial-gradient(ellipse at 72% 58%, rgba(206,222,241,.42), transparent 31%),
+        radial-gradient(ellipse at 48% 8%, rgba(255,255,255,.72), transparent 24%);
       filter: blur(42px);
     }
     .page { width: 100%; max-width: 520px; margin: 0 auto; }
     .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-    .brand { font-size: 14px; font-weight: 800; letter-spacing: .02em; color: #f2f6fc; text-shadow: 0 1px 16px rgba(154,195,240,.35); }
+    .brand { font-size: 14px; font-weight: 800; letter-spacing: .02em; color: #172033; text-shadow: 0 1px 12px rgba(40,67,103,.10); }
     .demo-tag { padding: 7px 11px; border-radius: 6px; background: #fff2d6; color: #8a5700; font-size: 10px; font-weight: 800; letter-spacing: .09em; }
-    .card { background: rgba(255,255,255,.97); border: 1px solid rgba(255,255,255,.72); border-radius: 14px; padding: 30px; box-shadow: 0 22px 65px rgba(0,0,0,.28), 0 0 35px rgba(116,166,224,.13); }
-    h1 { margin: 0 0 9px; font-size: 27px; line-height: 1.2; letter-spacing: -.7px; }
-    .subtitle { margin: 0 0 25px; color: #697586; font-size: 14px; line-height: 1.6; }
-    .balance { padding: 18px 20px; border-radius: 10px; background: #f5f8fc; border: 1px solid #e8edf4; margin-bottom: 24px; }
-    .balance-label { display: block; color: #657286; font-size: 12px; font-weight: 600; margin-bottom: 7px; }
-    .balance-value { font-size: 29px; font-weight: 800; letter-spacing: -.8px; color: #172d4c; }
+    .card {
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(67,126,194,.34) 0%, transparent 38%),
+        radial-gradient(ellipse at 88% 34%, rgba(45,91,157,.38) 0%, transparent 42%),
+        linear-gradient(135deg, #061126 0%, #0b2142 55%, #07152d 100%);
+      border: 1px solid rgba(116,166,224,.32); border-radius: 14px; padding: 30px;
+      box-shadow: 0 22px 65px rgba(14,35,66,.22), 0 0 35px rgba(116,166,224,.16);
+      color: #f4f7fc;
+    }
+    h1 { margin: 0 0 9px; font-size: 27px; line-height: 1.2; letter-spacing: -.7px; color: #fff; }
+    .subtitle { margin: 0 0 25px; color: #c5d2e3; font-size: 14px; line-height: 1.6; }
+    .balance { padding: 18px 20px; border-radius: 10px; background: rgba(255,255,255,.09); border: 1px solid rgba(219,232,249,.2); margin-bottom: 24px; }
+    .balance-label { display: block; color: #c5d2e3; font-size: 12px; font-weight: 600; margin-bottom: 7px; }
+    .balance-value { font-size: 29px; font-weight: 800; letter-spacing: -.8px; color: #fff; }
     .field { margin-bottom: 17px; }
-    label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; color: #344054; }
+    label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; color: #e7edf6; }
     input { width: 100%; height: 48px; border: 1px solid #d8dee8; border-radius: 7px; padding: 0 13px; font: inherit; font-size: 14px; color: #172033; outline: none; background: #fff; }
     input:focus { border-color: #5579ad; box-shadow: 0 0 0 3px rgba(85,121,173,.12); }
     input::placeholder { color: #a0a9b7; }
     .note { margin: 20px 0; padding: 13px 14px; border: 1px solid #f0d79f; border-left: 4px solid #d89a25; border-radius: 7px; background: #fff9eb; color: #755018; font-size: 12px; line-height: 1.6; }
     .note strong { display: block; margin-bottom: 3px; }
-    button { width: 100%; min-height: 49px; border: 0; border-radius: 7px; background: #183b68; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-    button:hover { background: #102e54; }
+    button { width: 100%; min-height: 49px; border: 1px solid rgba(255,255,255,.7); border-radius: 7px; background: #fff; color: #102b4d; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #eaf0f7; }
     .notice { display: none; margin-top: 15px; padding: 12px; border-radius: 7px; background: #edf7ef; color: #24613a; font-size: 13px; line-height: 1.5; }
-    .footer { text-align: center; margin: 18px 0 0; color: #c0cee0; font-size: 11px; line-height: 1.5; }
+    .footer { text-align: center; margin: 18px 0 0; color: #687589; font-size: 11px; line-height: 1.5; }
     @media (max-width: 480px) { body { padding: 20px 12px; } .card { padding: 23px 18px; } h1 { font-size: 24px; } }
   </style>
 </head>
