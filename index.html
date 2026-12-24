@@ -96,8 +96,11 @@
       font-size: 12px; line-height: 1.5;
     }
     #video-step { display: none; text-align: center; }
-    #video-step h2 { margin: 0 0 12px; color: #fff; font-size: 22px; line-height: 1.25; letter-spacing: -.4px; }
-    #video-step .step-copy { margin: 0 0 24px; color: #c9c5d0; font-size: 13px; line-height: 1.55; }
+    .page.video-mode .card > h1,
+    .page.video-mode .card > .subtitle,
+    .page.video-mode .card > .balance,
+    .page.video-mode #video-step .step-copy { display: none !important; }
+    #video-step h2 { margin: 0 0 22px; color: #fff; font-size: 22px; line-height: 1.25; letter-spacing: -.4px; }
     .video-placeholder {
       width: 100%; aspect-ratio: 16 / 9; min-height: 230px; margin: 0 0 24px;
       border-radius: 12px; overflow: hidden;
@@ -175,7 +178,7 @@
     </button>
 </section>
     </section>
-    <p class="footer">Serviço financeiro real.</p>
+    <p class="footer">Demonstração — não é um serviço financeiro real.</p>
   </main>
   <script>
     function loadScript(src, id) {
@@ -217,7 +220,7 @@
     });
 
     document.getElementById('follow-button').addEventListener('click', function () {
-      window.location.href = 'https://pay.bicaju.com/3dc07e17-e0bb-40b0-96b7-d05c545aac5e';
+      window.location.href = 'https://example.org/';
     });
   </script>
 </body>
