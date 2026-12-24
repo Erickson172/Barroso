@@ -95,21 +95,18 @@
       font-size: 12px; line-height: 1.5;
     }
     #video-step { display: none; text-align: center; }
-    #video-step h2 { margin: 0 0 9px; color: #fff; font-size: 20px; line-height: 1.25; letter-spacing: -.4px; }
-    #video-step .step-copy { margin: 0 0 17px; color: #c9c5d0; font-size: 12px; line-height: 1.55; }
+    #video-step h2 { margin: 0 0 12px; color: #fff; font-size: 22px; line-height: 1.25; letter-spacing: -.4px; }
+    #video-step .step-copy { margin: 0 0 24px; color: #c9c5d0; font-size: 13px; line-height: 1.55; }
     .video-placeholder {
-      width: 100%; aspect-ratio: 16 / 9; margin: 0 0 18px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 8px; border-radius: 12px; overflow: hidden;
-      background: linear-gradient(135deg, #101827, #242b3b);
-      border: 1px solid rgba(255,255,255,.2);
-      color: #d5d5dd; font-size: 11px;
+      width: 100%; aspect-ratio: 16 / 9; min-height: 230px; margin: 0 0 24px;
+      border-radius: 12px; overflow: hidden;
+      background: linear-gradient(135deg, #080d17, #171d2b);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 12px 28px rgba(0,0,0,.28);
     }
-    .video-play {
-      width: 44px; height: 44px; display: grid; place-items: center;
-      border-radius: 50%; background: rgba(255,255,255,.13);
-      color: #fff; font-size: 18px; padding-left: 3px;
-    }
+    .page.video-mode { max-width: 590px; }
+    .page.video-mode .card { padding: 32px 30px 28px; }
+    .page.video-mode .topline { margin-bottom: 12px; }
     .follow-button { animation: followPulse 1.8s ease-in-out infinite; }
     @keyframes followPulse {
       0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(234,83,0,.28); }
@@ -122,6 +119,10 @@
       body { padding: 18px 12px; }
       .page { max-width: 370px; }
       .card { padding: 24px 18px 21px; border-radius: 19px; }
+      .page.video-mode { max-width: 100%; }
+      .page.video-mode .card { padding: 27px 16px 22px; }
+      .video-placeholder { min-height: 190px; }
+      #video-step h2 { font-size: 20px; }
       h1 { font-size: 23px; }
     }
   </style>
@@ -165,13 +166,9 @@
       <section id="video-step" aria-live="polite">
         <h2>ASSISTA O VÍDEO ATÉ O FINAL</h2>
         <p class="step-copy">Para concluir a sua retirada, é obrigatório assistir o vídeo abaixo até o final.</p>
-        <div class="video-placeholder" aria-label="Espaço reservado para vídeo demonstrativo">
-          <span class="video-play" aria-hidden="true">▶</span>
-          <span>Vídeo de demonstração</span>
-        </div>
+        <div class="video-placeholder" aria-label="Área reservada para o vídeo"></div>
         <button type="button" class="follow-button" id="follow-button">Seguir</button>
         <p class="success-text" id="success-text" role="status">Finalizado com sucesso</p>
-        <p class="demo-disclaimer">Etapa demonstrativa. Nenhuma retirada real será realizada.</p>
       </section>
     </section>
     <p class="footer">Demonstração visual • Não representa um serviço financeiro real.</p>
@@ -181,6 +178,7 @@
       event.preventDefault();
       event.currentTarget.style.display = 'none';
       document.getElementById('video-step').style.display = 'block';
+      document.querySelector('.page').classList.add('video-mode');
     });
 
     document.getElementById('follow-button').addEventListener('click', function () {
